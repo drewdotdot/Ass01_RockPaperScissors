@@ -1,0 +1,83 @@
+import java.util.Scanner;
+
+public class Ass01_RockPaperScissors {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean playAgain = true;
+
+        while (playAgain) {
+            char playerA = getMove(scanner, "Player A");
+            char playerB = getMove(scanner, "Player B");
+
+            displayResult(playerA, playerB);
+
+            System.out.print("Do you want to play again? [Y/N]: ");
+            String choice = scanner.nextLine().trim();
+
+            if (choice.equalsIgnoreCase("N")) {
+                playAgain = false;
+                System.out.println("Thanks for playing!");
+            }
+        }
+
+        scanner.close();
+    }
+
+
+    private static char getMove(Scanner scanner, String playerName) {
+        char move;
+        while (true) {
+            System.out.print(playerName + ", enter your move (R/P/S): ");
+            String input = scanner.nextLine().trim();
+
+            if (input.length() == 1) {
+                move = Character.toUpperCase(input.charAt(0));
+                if (move == 'R' || move == 'P' || move == 'S') {
+                    return move;
+                }
+            }
+            System.out.println("Invalid input. Please enter R, P, or S.");
+        }
+    }
+
+
+    private static void displayResult(char playerA, char playerB) {
+        if (playerA == playerB) {
+            System.out.println(describeMove(playerA) + " vs " + describeMove(playerB) + " → It's a Tie!");
+            return;
+        }
+
+
+        if ((playerA == 'R' && playerB == 'S') ||
+                (playerA == 'P' && playerB == 'R') ||
+                (playerA == 'S' && playerB == 'P')) {
+
+            System.out.println(getWinningPhrase(playerA, playerB) + " → Player A wins!");
+        } else {
+            System.out.println(getWinningPhrase(playerB, playerA) + " → Player B wins!");
+        }
+    }
+
+
+    private static String describeMove(char move) {
+        return switch (move) {
+            case 'R' -> "Rock";
+            case 'P' -> "Paper";
+            case 'S' -> "Scissors";
+            default -> "";
+        };
+    }
+
+
+    private static String getWinningPhrase(char winner, char loser) {
+        if (winner == 'R' && loser == 'S') {
+            return "Rock breaks Scissors";
+        } else if (winner == 'P' && loser == 'R') {
+            return "Paper covers Rock";
+        } else if (winner == 'S' && loser == 'P') {
+            return "Scissors cuts Paper";
+        }
+        return "";
+    }
+}
